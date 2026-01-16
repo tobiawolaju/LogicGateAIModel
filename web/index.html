@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logic Gate AI (ONNX)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <div class="card">
+            <header>
+                <h2>Logic Gate AI</h2>
+                <p class="subtitle">Neural Network Powered Logic</p>
+            </header>
+
+            <div class="input-group">
+                <label for="A">Input A (0 or 1)</label>
+                <input id="A" type="number" min="0" max="1" value="0">
+            </div>
+
+            <div class="input-group">
+                <label for="B">Input B (0 or 1)</label>
+                <input id="B" type="number" min="0" max="1" value="0">
+            </div>
+
+            <div class="input-group">
+                <label for="C">Input C (Task Swapper)</label>
+                <input id="C" type="number" min="0" max="1" value="0">
+            </div>
+
+            <div class="instructions">
+                C = 0: <strong>OR Gate</strong> &nbsp;|&nbsp; C = 1: <strong>AND Gate</strong>
+            </div>
+
+            <button id="runBtn" onclick="run()" disabled>
+                Initializing Model...
+            </button>
+
+            <div class="result-section">
+                <div class="result-label">Status / Output</div>
+                <div id="out" class="loading">initializing</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
